@@ -1,0 +1,4 @@
+DSGN Property : crédits des modèles 3D utilisés dans les images
+
+Voiture : "Car Concept", Khronos Group, licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), logos retirés, couleur modifiée.
+Personnages : Microsoft Rocketbox Avatar Library, Microsoft, licence MIT.

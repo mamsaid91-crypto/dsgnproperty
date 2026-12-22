@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Visite 3D DSGN Property</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:dark;--k:#000;--w:#F0F0EE;--g:#ACACAA;--pn:rgba(10,10,11,.72);--h:rgba(240,240,238,.16);--e:cubic-bezier(.2,.7,.2,1);--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--k);color:var(--w);font:15px/1.45 "Inter",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--w);outline-offset:2px}
+.p{background:var(--pn);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--h);border-radius:999px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
+</head>
+<body>
+<style>
+#v,#dv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+#v:active,#dv:active{cursor:grabbing}
+#dv{background:#000}
+.shade{position:fixed;left:0;right:0;height:170px;pointer-events:none}
+.shade.t{top:0;background:linear-gradient(rgba(5,5,6,.32),transparent)}.shade.b{bottom:0;height:200px;background:linear-gradient(transparent,rgba(5,5,6,.5))}
+</style>
+<canvas id="v" tabindex="0"></canvas>
+<canvas id="dv" tabindex="0" hidden></canvas>
+<div class="shade t"></div><div class="shade b"></div>
+
+<style>
+#hs{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.hp{position:absolute;left:0;top:0;pointer-events:auto;display:grid;justify-items:center;padding:0;min-width:72px;will-change:transform}
+.hp i{display:block;width:52px;height:24px;border-radius:50%;border:2.5px solid #fff;background:rgba(255,255,255,.22);box-shadow:0 0 0 1px rgba(0,0,0,.25),0 2px 14px rgba(0,0,0,.35);transition:transform .3s var(--e),background .3s}
+.hp:hover i,.hp:focus-visible i{transform:scale(1.18);background:rgba(255,255,255,.5)}
+.hp b{margin-top:7px;padding:4px 12px;font-size:13px;font-weight:500;white-space:nowrap;border-radius:999px;background:rgba(10,10,11,.72)}
+.hp.up i{width:44px;height:44px}
+#dl .hp i{width:14px;height:14px;background:#fff}
+</style>
+<div id="hs"></div><div id="dl" hidden></div>
+
+<style>
+#top{position:fixed;top:calc(16px + var(--st));left:16px;right:84px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;pointer-events:none}
+#md{display:flex;padding:3px;pointer-events:auto}
+#md button{padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--g);min-height:40px}
+#fs{display:flex;padding:3px;pointer-events:auto}#fs button{width:42px;padding:0;border-radius:999px;font-size:14px;font-weight:500;color:var(--g);min-height:40px}#fs button.on{background:var(--w);color:var(--k)}
+#md button.on{background:var(--w);color:var(--k)}
+@media(max-width:480px){#md button{padding:0 12px;font-size:13px}}
+#bot{position:fixed;left:0;right:0;bottom:calc(14px + var(--sb));display:grid;gap:12px;pointer-events:none}
+#row{display:flex;justify-content:space-between;align-items:end;gap:14px;padding:0 16px}
+#rm{font-size:clamp(30px,5vw,52px);font-weight:300;letter-spacing:-.035em;line-height:1.05;margin:0;text-shadow:0 1px 18px rgba(0,0,0,.45)}
+#sb{margin:5px 0 0;font-size:14px;color:#deded9;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#pl{pointer-events:auto;flex:none;border-radius:16px;padding:8px;cursor:pointer}
+#pl svg{display:block;width:78px;height:144px}
+@media(min-width:800px){#pl svg{width:112px;height:207px}}
+#ch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px;pointer-events:auto}#ch::-webkit-scrollbar{display:none}
+#ch button{flex:none;padding:0 16px;font-size:14px;font-weight:500}#ch button.on{background:var(--w);color:var(--k)}
+</style>
+<div id="top"><div id="md" class="p" role="group"><button data-m="im"></button><button data-m="doll"></button><button data-m="pano"></button></div><div id="fs" class="p" role="group" hidden></div></div>
+<div id="bot">
+  <div id="row"><div><h1 id="rm" aria-live="polite"></h1><p id="sb"></p></div><div id="pl" class="p"></div></div>
+  <div id="ch"></div>
+</div>
+
+<style>
+#ld{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:var(--k);transition:opacity .9s;z-index:5}
+#ld.off{opacity:0;pointer-events:none}
+#ld b{font-weight:600;letter-spacing:.5em;padding-left:.5em;font-size:15px}
+#ld div{width:180px;height:1px;background:#2b2b2d}#ld i{display:block;height:1px;width:0;background:var(--w);transition:width .3s}
+#ld p{margin:0;font-size:14px;color:var(--g);max-width:30ch;text-align:center}
+#hint{position:fixed;width:max-content;left:50%;top:38%;transform:translate(-50%,-50%);padding:14px 22px;border-radius:18px;text-align:center;max-width:300px;pointer-events:none;transition:opacity .6s}#hint.off{opacity:0}
+</style>
+<div id="hint" class="p"></div>
+<div id="ld"><b>DSGN</b><div><i id="lb"></i></div><p id="lt"></p></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="proxy.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), RM = matchMedia('(prefers-reduced-motion:reduce)').matches, touch = matchMedia('(pointer:coarse)').matches;
+const T = {
+ fr: {pano: 'Intérieur', doll: 'Maquette', im: 'Domaine', dom: 'Le domaine', load: 'Préparation de la visite…', type: 'Appartement type', floor: 'Appartement', am: ['Terre', 'Océan', 'Forêt', 'Nuit', 'Sahel'], roof: 'Dernier niveau, partagé',
+  imT: 'Le domaine', imS: 'Glisse pour tourner, touche un lieu pour y entrer', main: 'Bâtiment principal', dollT: 'La maquette', dollS: 'Glisse pour tourner, touche une pièce pour y entrer', hint: touch ? 'Glisse pour regarder autour de toi. Touche un cercle pour avancer.' : 'Clique et glisse pour regarder. Clique un cercle pour avancer. Molette pour zoomer.',
+  err: 'La visite n’a pas pu se charger. Vérifie ta connexion, puis rouvre-la.', gl: 'Cet appareil ne peut pas afficher la visite 3D.', plan: 'Plan : touche un point pour y aller', view: 'Vue 360°',
+  R: {salon: 'Salon', repas: 'Salle à manger', cuisine: 'Cuisine', balcon: 'Balcon du salon', balcon2: 'Balcon de la cuisine', degagement: 'Dégagement', chambre1: 'Chambre 1', eau1: 'Salle d’eau 1', eau2: 'Salle d’eau 2', chambre2: 'Chambre 2', toit: 'Rooftop', cour: 'Cour', piscine: 'Piscine'}},
+ en: {pano: 'Inside', doll: 'Model', im: 'Grounds', dom: 'The grounds', load: 'Getting the tour ready…', type: 'Typical apartment', floor: 'Apartment', am: ['Earth', 'Ocean', 'Forest', 'Night', 'Sahel'], roof: 'Top level, shared',
+  imT: 'The grounds', imS: 'Drag to turn it, tap a place to go in', main: 'Main building', dollT: 'The model', dollS: 'Drag to turn it, tap a room to go in', hint: touch ? 'Drag to look around. Tap a circle to move.' : 'Click and drag to look. Click a circle to move. Scroll to zoom.',
+  err: 'The tour could not load. Check your connection, then open it again.', gl: 'This device cannot show the 3D tour.', plan: 'Plan: tap a point to go there', view: '360° view',
+  R: {salon: 'Living room', repas: 'Dining room', cuisine: 'Kitchen', balcon: 'Living room balcony', balcon2: 'Kitchen balcony', degagement: 'Hallway', chambre1: 'Bedroom 1', eau1: 'Bathroom 1', eau2: 'Bathroom 2', chambre2: 'Bedroom 2', toit: 'Rooftop', cour: 'Courtyard', piscine: 'Pool'}}
+};
+/* points de vue : x, y (plan, cm), hauteur, regard de départ (° depuis la rue), liaisons {pièce: points de passage} */
+const P = {
+ salon: {p: [292, 452, 150], yaw: -38, to: {balcon: [], repas: []}}, repas: {p: [352, 742, 150], yaw: -72, to: {salon: [], cuisine: [], degagement: [[418, 900]]}},
+ cuisine: {p: [316, 1226, 150], yaw: -22, to: {repas: [], balcon2: []}}, balcon: {p: [292, 86, 150], yaw: -62, pit: -.34, to: {salon: []}}, balcon2: {p: [258, 1346, 150], yaw: -78, pit: -.2, to: {cuisine: []}},
+ degagement: {p: [470, 1004, 150], yaw: 12, to: {repas: [[418, 900]], chambre1: [], chambre2: [], eau1: [[532, 924]], eau2: [[532, 1084]]}},
+ chambre1: {p: [488, 806, 150], yaw: 58, pit: -.17, to: {degagement: []}}, chambre2: {p: [500, 1208, 150], yaw: 128, pit: -.15, to: {degagement: []}},
+ eau1: {p: [630, 904, 152], yaw: -162, pit: -.28, zo: .8, to: {degagement: [[532, 924]]}}, eau2: {p: [630, 1104, 152], yaw: 6, pit: -.28, zo: .8, to: {degagement: [[532, 1084]]}}, toit: {p: [300, 488, 1110], yaw: -28, out: 1, jump: 1, to: {}},
+ cour: {p: [1225, 762, -848], yaw: 100, pit: -.04, out: 1, jump: 1, to: {piscine: []}}, piscine: {p: [2100, 1290, -848], yaw: -28, pit: .04, out: 1, jump: 1, to: {cour: []}}
+};
+let lang = location.hash === '#en' || (parent !== self && (() => { try { return parent.document.documentElement.lang === 'en'; } catch (e) { return false; } })()) ? 'en' : 'fr';
+let cur = null, mode = 'pano', floor = 1, t = T[lang], booted = false;
+
+/* ---------- moteur : la photo 360° est projetée sur le volume réel des pièces, d'où un vrai déplacement ---------- */
+let GL = null, S, cam, U, need = true, yaw = 0, pit = -.08, vy = 0, vp = 0, zoom = 1, drag = null, move = null;
+const V3 = (a) => new THREE.Vector3(a[0] / 100, (a[2] || 150) / 100, a[1] / 100);
+const cache = {}, DR = new Set(['salon', 'repas', 'chambre1', 'chambre2']), OK = new Set([]);
+function img(src) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
+async function tex(n, hd) {
+  const c = cache[n] || (cache[n] = {}); const k = hd ? 'hd' : 'sd'; c.used = performance.now();
+  if (!c[k]) c[k] = img(`360/${OK.has(floor) && DR.has(n) ? `a${floor}-` : ''}${n}${hd ? '' : '-s'}.jpg`).then(async i => { try { await i.decode(); } catch (e) {} const x = new THREE.Texture(i); x.minFilter = x.magFilter = THREE.LinearFilter; x.generateMipmaps = false; x.wrapS = THREE.RepeatWrapping; x.needsUpdate = true; if (GL.initTexture) GL.initTexture(x); return x; }).catch(e => { delete c[k]; throw e; });
+  return c[k];
+}
+function trim(keep) { const l = Object.keys(cache).filter(n => cache[n].hd && !keep.includes(n)).sort((a, b) => cache[a].used - cache[b].used);
+  while (l.length > (touch ? 1 : 4)) { const c = cache[l.shift()]; c.hd.then(x => x.dispose()); delete c.hd; } }
+function init3d() {
+  GL = new THREE.WebGLRenderer({canvas: $('v'), antialias: true, powerPreference: 'high-performance'});
+  S = new THREE.Scene(); cam = new THREE.PerspectiveCamera(75, 1, .03, 900);
+  U = {A: {value: null}, B: {value: null}, a: {value: new THREE.Vector3()}, b: {value: new THREE.Vector3()}, k: {value: 0}};
+  const mat = new THREE.ShaderMaterial({side: THREE.DoubleSide, uniforms: U,
+    vertexShader: 'varying vec3 w;void main(){w=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
+    fragmentShader: 'precision highp float;varying vec3 w;uniform sampler2D A,B;uniform vec3 a,b;uniform float k;vec4 s(sampler2D t,vec3 d){d=normalize(d);return texture2D(t,vec2(.5+atan(d.x,-d.z)/6.28318530718,.5+asin(clamp(d.y,-1.,1.))/3.14159265359));}void main(){gl_FragColor=mix(s(A,w-a),s(B,w-b),k);}'});
+  const v = [], ix = [];
+  for (const [x1, y1, z1, x2, y2, z2] of PROXY) { const o = v.length / 3; for (const z of [z1, z2]) for (const [x, y] of [[x1, y1], [x2, y1], [x2, y2], [x1, y2]]) v.push(x / 100, z / 100, y / 100);
+    for (const q of [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]]) ix.push(o + q[0], o + q[1], o + q[2], o + q[0], o + q[2], o + q[3]); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix);
+  const m = new THREE.Mesh(g, mat); m.frustumCulled = false; S.add(m);
+  const far = new THREE.SphereGeometry(400, 48, 32), f = new THREE.Mesh(far, mat); f.frustumCulled = false; S.add(f);
+}
+/* un décor par appartement */
+async function setFloor(i) {
+  if (i === floor) return; floor = i; const old = [];
+  for (const n of DR) if (cache[n]) { old.push(cache[n]); delete cache[n]; }
+  const free = () => old.forEach(c => ['hd', 'sd'].forEach(k => c[k] && c[k].then(x => x.dispose(), () => {})));
+  label(); if (!cur || !DR.has(cur)) { free(); return; }
+  const n = cur, my = ++tok; if (move) end(); $('v').style.transition = 'opacity .25s'; $('v').style.opacity = .25;
+  try { const x = await Promise.any([tex(n, true), tex(n, false)]); if (my === tok) { U.A.value = U.B.value = x; need = true; tex(n, true).then(h => { if (cur === n && floor === i && !move) { U.A.value = U.B.value = h; need = true; } }).catch(() => {}); } } catch (e) {}
+  $('v').style.opacity = 1; setTimeout(() => { $('v').style.transition = ''; }, 300); setTimeout(free, 400);
+}
+const eas = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+let tok = 0;
+async function go(n, o = {}) {
+  if (!P[n]) return; const my = ++tok; if (mode !== 'pano') setMode('pano');
+  if (n === cur) return; if (cur) hideHint();
+  let x; try { x = await Promise.any([tex(n, true), tex(n, false)]); } catch (e) { fail(t.err); return; }
+  if (my !== tok) return;
+  const from = cur, via = from && !P[n].jump && P[from].to[n]; cur = n; label();
+  const A = from && cache[from] && (await (cache[from].hd || cache[from].sd)); if (my !== tok) return;
+  U.b.value = V3(P[n].p); U.B.value = x; $('hs').classList.add('mv');
+  if (!A || RM) { U.A.value = x; U.a.value = V3(P[n].p); U.k.value = 0; cam.position.copy(U.b.value); yaw = -P[n].yaw * Math.PI / 180; pit = P[n].pit || -.09; zoom = P[n].zo || 1; end(); }
+  else { U.A.value = A; U.a.value = V3(P[from].p); U.k.value = 0; const pts = via ? [V3(P[from].p), ...via.map(q => V3(q)), V3(P[n].p)] : null;
+    const Ln = pts ? pts.slice(1).map((q, i) => q.distanceTo(pts[i])) : [0], tot = Ln.reduce((a, b) => a + b, 0);
+    move = {t0: performance.now(), d: pts ? 700 + tot * 170 : 900, pts, Ln, tot, y0: yaw, z0: zoom, z1: P[n].zo || 1, p1: P[n].pit || -.09, dy: o.look || /chambre|eau|balcon/.test(n) ? wrap(-P[n].yaw * Math.PI / 180 - yaw) : 0, p0: pit, n};
+  }
+  need = true;
+  tex(n, true).then(h => { if (cur === n && !move) { U.A.value = h; U.B.value = h; need = true; } else if (move && move.n === n) { U.B.value = h; } }).catch(() => {});
+  const nb = Object.keys(P[n].to); trim([n, ...nb]); setTimeout(() => { if (cur === n) nb.forEach(q => tex(q, false).catch(() => {})); if (!touch && cur === n) nb.slice(0, 3).forEach(q => tex(q, true).catch(() => {})); }, 900);
+}
+function end() { move = null; U.a.value = V3(P[cur].p); U.A.value = U.B.value; U.k.value = 0; cam.position.copy(U.a.value); pins(); need = true; const c = cur; if (cache[c].hd) cache[c].hd.then(h => { if (cur === c && !move) { U.A.value = U.B.value = h; need = true; } }); }
+const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+
+/* cercles au sol */
+let pinL = [];
+function pins() {
+  $('hs').textContent = ''; pinL = Object.keys(P[cur].to).map(n => { const b = document.createElement('button'); b.className = 'hp'; b.innerHTML = '<i></i><b></b>'; b.lastChild.textContent = t.R[n]; b.onclick = () => go(n);
+    const a = V3(P[cur].p), via = P[cur].to[n][0], q = V3(via || P[n].p), d = q.clone().sub(a), l = Math.hypot(d.x, d.z), k = Math.min(l, 2.5) / l; const w = new THREE.Vector3(a.x + d.x * k, a.y - 1.48, a.z + d.z * k); $('hs').append(b); return {b, w}; });
+}
+const tmp = {};
+function draw(now) {
+  requestAnimationFrame(draw); if (mode !== 'pano' || !cur) return;
+  if (move) { const k = Math.min(1, (now - move.t0) / move.d), e = eas(k); need = true;
+    if (move.pts) { let s = e * move.tot, i = 0; while (i < move.Ln.length - 1 && s > move.Ln[i]) s -= move.Ln[i++]; cam.position.lerpVectors(move.pts[i], move.pts[i + 1], Math.min(1, s / move.Ln[i])); U.k.value = Math.max(0, Math.min(1, (e - .3) / .5)); }
+    else { cam.position.copy(k < .5 ? U.a.value : U.b.value); U.a.value = U.a.value; U.k.value = k < .5 ? 0 : 1; $('v').style.opacity = Math.abs(k - .5) * 2; }
+    yaw = move.y0 + move.dy * e; pit = move.p0 + (move.p1 - move.p0) * e * (move.dy ? 1 : .4); zoom = move.z0 + (move.z1 - move.z0) * e;
+    if (k === 1) { $('v').style.opacity = 1; end(); } }
+  if (!drag && (Math.abs(vy) > 1e-5 || Math.abs(vp) > 1e-5)) { yaw += vy; pit += vp; vy *= .92; vp *= .92; need = true; }
+  if (keys.size && !move) { const s = .025; if (keys.has('ArrowLeft')) yaw += s; if (keys.has('ArrowRight')) yaw -= s; if (keys.has('ArrowUp')) pit += s * .7; if (keys.has('ArrowDown')) pit -= s * .7; need = true; }
+  if (!need) return; need = false; pit = Math.max(-1.45, Math.min(1.45, pit));
+  const w = innerWidth, h = innerHeight; cam.aspect = w / h; cam.fov = (w < h ? 94 : 68) / zoom; cam.rotation.set(pit, yaw, 0, 'YXZ'); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); GL.render(S, cam);
+  for (const q of pinL) { const v = q.w.clone().project(cam), on = !move && v.z < 1 && Math.abs(v.x) < 1.2; q.b.style.visibility = on ? 'visible' : 'hidden'; if (on) q.b.style.transform = `translate(${(v.x + 1) / 2 * w}px,${Math.min(h - (h < 600 ? 150 : 296), (1 - v.y) / 2 * h)}px) translate(-50%,-14px)`; }
+  const c = $('cone'); if (c) c.setAttribute('transform', `translate(${cam.position.x * 100},${cam.position.z * 100}) rotate(${-yaw * 180 / Math.PI})`);
+}
+/* gestes */
+const keys = new Set(), ptr = new Map(); let pin0 = 0, z0 = 1; const cv = $('v');
+cv.onpointerdown = e => { hideHint(); cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); drag = [e.clientX, e.clientY]; vy = vp = 0; if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pin0 = Math.hypot(a[0] - b[0], a[1] - b[1]); z0 = zoom; } };
+cv.onpointermove = e => { if (!ptr.has(e.pointerId) || move) return; ptr.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptr.size === 2) { const [a, b] = [...ptr.values()]; zoom = Math.max(.75, Math.min(2.4, z0 * Math.hypot(a[0] - b[0], a[1] - b[1]) / pin0)); need = true; drag = null; return; }
+  if (!drag) { drag = [e.clientX, e.clientY]; return; }
+  const k = cam.fov * Math.PI / 180 / innerHeight * 1.15; vy = (e.clientX - drag[0]) * k; vp = (e.clientY - drag[1]) * k; yaw += vy; pit += vp; drag = [e.clientX, e.clientY]; need = true; };
+cv.onpointerup = cv.onpointercancel = e => { ptr.delete(e.pointerId); if (!ptr.size) drag = null; else drag = null; };
+cv.onwheel = e => { e.preventDefault(); zoom = Math.max(.75, Math.min(2.4, zoom * Math.exp(-e.deltaY * .0012))); need = true; };
+addEventListener('keydown', e => { if (e.key.startsWith('Arrow')) { keys.add(e.key); hideHint(); e.preventDefault(); if (mode !== 'pano') { spin(e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0); } } });
+addEventListener('keyup', e => keys.delete(e.key)); addEventListener('blur', () => keys.clear());
+function hideHint() { $('hint').classList.add('off'); }
+
+/* ---------- maquette et immeuble : 36 rendus sur un cercle ---------- */
+const NF = 36, SETS = {doll: {d: 'maquette', a: 5, el: 52, D: 35, fov: 30, c: [3.95, 7.35, .2], fr: []}, im: {d: 'domaine', j: 3, a: 14, el: 34, D: 54, fov: 36, c: [11.95, 12.15, -5.86], fr: []}}; let fr = SETS.doll.fr, da = 5, dvx = 0, dd = null, dauto = !RM, dneed = true, dlab = [];
+async function loadDoll(Q) { if (Q.on) return; Q.on = true;
+  if (Q.j) { for (const k of [2, 0, 1]) try { const l = await (await fetch(`${Q.d}/${k}.json`)).json(); await Promise.all(l.map(([i, b]) => img('data:image/jpeg;base64,' + b).then(m => { Q.fr[i] = m; dneed = true; }))); } catch (e) {} return; }
+  const dist = k => Math.min((k - Q.a + NF) % NF, (Q.a - k + NF) % NF), rk = k => dist(k) + ((k - Q.a) & 3 ? 100 : 0), fr = Q.fr, order = [...Array(NF).keys()].sort((a, b) => rk(a) - rk(b)); let i = 0;
+  const nx = () => { if (i >= NF) return; const k = order[i++]; img(`${Q.d}/${String(k).padStart(2, '0')}.jpg`).then(m => { fr[k] = m; dneed = true; nx(); }, nx); }; for (let q = 0; q < 6; q++) nx(); }
+function near(a) { const k = ((Math.round(a) % NF) + NF) % NF; for (let d = 0; d < NF; d++) for (const s of [1, -1]) { const j = (k + d * s + NF) % NF; if (fr[j]) return j; } return -1; }
+function spin(d) { dauto = false; da += d; dneed = true; }
+function ddraw() { requestAnimationFrame(ddraw); const Q = SETS[mode]; if (!Q) return;
+  if (dauto && dd == null) { if (fr.filter(Boolean).length > 12) { const e = SETS[mode].a; da += (e - da) * .06; dneed = true; if (Math.abs(e - da) < .02) dauto = false; } } else if (dd == null && Math.abs(dvx) > .005) { da += dvx; dvx *= .93; dneed = true; }
+  if (!dneed) return; dneed = false; const j = near(da); if (j < 0) return;
+  const c = $('dv'), r = Math.min(devicePixelRatio, 2), w = innerWidth, h = innerHeight; if (c.width !== Math.round(w * r)) c.width = Math.round(w * r); if (c.height !== Math.round(h * r)) c.height = Math.round(h * r);
+  const g = c.getContext('2d'), im = fr[j], ext = mode === 'im', sz = ext ? (w < h ? Math.min(w * 1.62, h) : h * 1.02) : w < h ? Math.min(w * 1.28, h) : h * 1.12, cx = w / 2, cy = h * (ext ? (w < h ? .46 : .49) : w < h ? .43 : .48);
+  const bg = $('dv')._c || '#000'; g.setTransform(r, 0, 0, r, 0, 0); g.fillStyle = bg; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = 'high'; g.drawImage(im, cx - sz / 2, cy - sz / 2, sz, sz); 
+  /* bords fondus dans le noir */
+  for (const [x0, y0, x1, y1, a, b, cc, d] of [[cx - sz / 2, 0, cx - sz * .36, 0, cx - sz / 2 - 1, 0, sz * .15, h], [cx + sz / 2, 0, cx + sz * .36, 0, cx + sz * .35, 0, sz * .15 + 1, h], [0, cy - sz / 2, 0, cy - sz * .36, 0, cy - sz / 2 - 1, w, sz * .15], [0, cy + sz / 2, 0, cy + sz * .36, 0, cy + sz * .35, w, sz * .15 + 1]]) { const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, '#000'); q.addColorStop(1, 'rgba(5,5,6,0)'); g.fillStyle = q; g.fillRect(a, b, cc, d); }
+  g.fillStyle = '#000'; g.fillRect(0, 0, cx - sz / 2, h); g.fillRect(cx + sz / 2, 0, w, h); g.fillRect(0, 0, w, cy - sz / 2); g.fillRect(0, cy + sz / 2, w, h);
+  /* étiquettes : même caméra que les rendus */
+  const a = 2 * Math.PI * j / NF, el = Q.el * Math.PI / 180, D = Q.D, f = [-Math.sin(a) * Math.cos(el), -Math.cos(a) * Math.cos(el), -Math.sin(el)], rt = [Math.cos(a), -Math.sin(a), 0], up = [-Math.sin(a) * Math.sin(el), -Math.cos(a) * Math.sin(el), Math.cos(el)], F = .5 / Math.tan(Q.fov / 2 * Math.PI / 180);
+  for (const q of dlab) { q.b.style.display = q.m === mode && (q.m === 'doll' || q.al || Math.cos(a) < -.35) ? '' : 'none'; const p = [q.x / 100 - Q.c[0], q.y / 100 - Q.c[1], q.z / 100 - Q.c[2]], dt = (u) => p[0] * u[0] + p[1] * u[1] + p[2] * u[2], z = D + dt(f); q.b.style.transform = `translate(${cx + dt(rt) / z * F * sz}px,${cy - dt(up) / z * F * sz}px) translate(-50%,-22px)`; } }
+const dv = $('dv'); dv.onpointerdown = e => { dv.setPointerCapture(e.pointerId); dd = e.clientX; dauto = false; dvx = 0; }; dv.onpointermove = e => { if (dd == null) return; dvx = -(e.clientX - dd) / innerWidth * NF * (innerWidth < 700 ? .55 : .4); da += dvx; dd = e.clientX; dneed = true; }; dv.onpointerup = dv.onpointercancel = () => dd = null;
+const DL = {salon: [215, 350], repas: [195, 740], cuisine: [226, 1111], chambre1: [615, 700], eau1: [640, 934], chambre2: [615, 1340]};
+
+/* ---------- interface ---------- */
+function setMode(m) { mode = m; document.querySelectorAll('#md button').forEach(b => { b.classList.toggle('on', b.dataset.m === m); b.setAttribute('aria-pressed', b.dataset.m === m); });
+  $('v').hidden = $('hs').hidden = m !== 'pano'; $('dv').hidden = $('dl').hidden = m === 'pano'; document.querySelectorAll('.shade').forEach(s => s.hidden = m !== 'pano'); $('pl').hidden = m !== 'pano';
+  if (m !== 'pano') { const Q = SETS[m]; fr = Q.fr; da = RM ? Q.a : Q.a - 7; dvx = 0; dauto = !RM; loadDoll(Q); hideHint(); dneed = true; done(); } if (m === 'pano') { need = true; if (!cur && booted) go('salon'); } label(); }
+$('fs').innerHTML = [1, 2, 3, 4, 5].map(i => `<button data-f="${i}">A${i}</button>`).join(''); $('fs').onclick = e => { const i = +e.target.dataset.f; if (i) { hideHint(); setFloor(i); } };
+$('md').onclick = e => { const m = e.target.dataset.m; if (m) setMode(m); };
+function label() { $('rm').textContent = mode === 'doll' ? t.dollT : mode === 'im' ? t.imT : cur ? t.R[cur] : ''; $('sb').textContent = mode === 'doll' ? t.dollS : mode === 'im' ? t.imS : cur === 'toit' ? t.roof : cur && P[cur].out ? t.dom : `A${floor} · ${floor === 1 || OK.has(floor) ? t.am[floor - 1] : t.type}`;
+  $('fs').hidden = !OK.size || mode !== 'pano' || !cur || !!P[cur].out; document.querySelectorAll('#fs button').forEach((b, i) => { b.classList.toggle('on', i + 1 === floor); b.setAttribute('aria-pressed', i + 1 === floor); });
+  document.querySelectorAll('#ch button').forEach(b => { const on = mode === 'pano' && b.dataset.r === cur; b.classList.toggle('on', on); if (on) $('ch').scrollTo({left: b.offsetLeft - innerWidth / 2 + b.offsetWidth / 2, behavior: RM ? 'auto' : 'smooth'}); });
+  document.querySelectorAll('#pl [data-r]').forEach(c => c.setAttribute('fill', c.dataset.r === cur ? '#F0F0EE' : '#8d8d8b')); const o = cur && P[cur].out; const s = $('pl').firstChild; if (s) s.style.opacity = o ? .35 : 1; }
+function ui() {
+  t = T[lang]; document.documentElement.lang = lang; document.querySelectorAll('#md button').forEach(b => b.textContent = t[b.dataset.m]);
+  $('ch').innerHTML = Object.keys(P).map(n => `<button class="p" data-r="${n}">${t.R[n]}</button>`).join(''); $('fs').setAttribute('aria-label', t.floor); $('hint').textContent = t.hint; $('lt').textContent = t.load; $('v').setAttribute('aria-label', t.view);
+  const wall = PLAN.map(b => `<rect x="${b[0]}" y="${b[1]}" width="${b[2] - b[0]}" height="${b[3] - b[1]}"/>`).join('');
+  $('pl').innerHTML = `<svg viewBox="-10 -10 810 1480" role="img" aria-label="${t.plan}"><g fill="#d6d6d4">${wall}</g><g id="cone"><path d="M0,0 L-150,-250 A290,290 0 0 1 150,-250Z" fill="rgba(240,240,238,.28)"/><circle r="26" fill="#fff"/></g>${Object.keys(P).filter(n => !P[n].out).map(n => `<g data-g="${n}"><circle cx="${P[n].p[0]}" cy="${P[n].p[1]}" r="75" fill="transparent"/><circle data-r="${n}" cx="${P[n].p[0]}" cy="${P[n].p[1]}" r="20" fill="#8d8d8b"/></g>`).join('')}</svg>`;
+  $('dl').textContent = ''; dlab = Object.keys(DL).map(n => { const b = document.createElement('button'); b.className = 'hp'; b.style.position = 'fixed'; b.innerHTML = '<i></i><b></b>'; b.lastChild.textContent = t.R[n]; b.onclick = () => go(n, {look: 1}); $('dl').append(b); return {b, m: 'doll', x: DL[n][0], y: DL[n][1], z: 60}; });
+  for (let i = 1; i <= 6; i++) { const b = document.createElement('button'); b.className = 'hp'; b.style.position = 'fixed'; b.innerHTML = '<i></i><b></b>'; b.lastChild.textContent = i === 6 ? t.R.toit : `A${i}`; b.onclick = () => { if (i < 6) setFloor(i); if (cur === (i === 6 ? 'toit' : 'salon')) setMode('pano'); else go(i === 6 ? 'toit' : 'salon', {look: 1}); }; $('dl').append(b); dlab.push({b, m: 'im', x: 205, y: 0, z: (i - 3) * 320 + 60}); }
+  for (const [n, x, y, z] of [['piscine', 2100, 730, -990], ['cour', 1225, 762, -900], ['', 1474, 2044, -340]]) { const b = document.createElement('button'); b.className = 'hp'; b.style.position = 'fixed'; b.innerHTML = '<i></i><b></b>'; b.lastChild.textContent = n ? t.R[n] : t.main; if (n) b.onclick = () => cur === n ? setMode('pano') : go(n, {look: 1}); else { b.disabled = true; b.firstChild.style.display = 'none'; } $('dl').append(b); dlab.push({b, m: 'im', al: 1, x, y, z}); }
+  if (cur && !move) pins(); label(); need = dneed = true; }
+$('ch').onclick = e => { const r = e.target.dataset.r; if (r) { hideHint(); if (r === cur && mode !== 'pano') setMode('pano'); else go(r, {look: 1}); } };
+$('pl').onclick = e => { const g = e.target.closest('[data-g]'); if (g) { go(g.dataset.g, {look: 1}); return; } /* au plus proche */
+  const s = $('pl').firstChild.getBoundingClientRect(), x = (e.clientX - s.left) / s.width * 810 - 10, y = (e.clientY - s.top) / s.height * 1480 - 10; let b = null, d = 1e9; for (const n in P) if (!P[n].out) { const q = Math.hypot(P[n].p[0] - x, P[n].p[1] - y); if (q < d) { d = q; b = n; } } go(b, {look: 1}); };
+function size() { if (GL) { GL.setPixelRatio(Math.min(devicePixelRatio, 2)); GL.setSize(innerWidth, innerHeight, false); } need = dneed = true; } addEventListener('resize', size);
+function done() { $('ld').classList.add('off'); }
+function fail(m) { $('ld').classList.remove('off'); $('lt').textContent = m; $('lb').parentNode.style.display = 'none'; }
+
+/* pilotage par le site : 0 = rez-de-chaussée, 1 à 5 = appartement, 6 = rooftop */
+let asked = null, last = 0;
+addEventListener('message', e => { const d = e.data || {}; if (d.goLevel == null) return; if (d.lang && T[d.lang] && d.lang !== lang) { lang = d.lang; ui(); }
+  const k = d.goLevel + '|' + !!d.doll + '|' + (d.room || ''), n = performance.now(); if (k === asked && n - last < 1500) return; asked = k; last = n; const l = +d.goLevel;
+  if (l >= 1 && l <= 5) setFloor(l); if (d.doll) setMode('doll'); else if (l === 0) setMode('im'); else { if (mode !== 'pano') setMode('pano'); go(d.room && P[d.room] ? d.room : l === 6 ? 'toit' : cur && !P[cur].out ? cur : 'salon', {look: 1}); label(); } });
+
+ui(); setMode('pano');
+try { if (!window.THREE) throw 0; init3d(); size(); booted = true;
+  $('lb').style.width = '35%';
+  setTimeout(() => { if (!cur && mode === 'pano' && !tok) go('salon'); }, parent === self ? 0 : 900);
+  const w = setInterval(() => { if (cur || mode !== 'pano') { clearInterval(w); $('lb').style.width = '100%'; setTimeout(done, 350); setTimeout(hideHint, 6500); } }, 80);
+  requestAnimationFrame(draw);
+} catch (e) { if (window.THREE) { setMode('doll'); document.querySelector('[data-m=pano]').hidden = true; } else fail(t.err); }
+requestAnimationFrame(ddraw);
+window.__tour = {go, P, state: () => ({cur, mode, move: !!move}), look: (y, p) => { yaw = -y * Math.PI / 180; pit = p * Math.PI / 180; vy = vp = 0; need = true; }};
+}
+</script>
+</body>
+</html>
