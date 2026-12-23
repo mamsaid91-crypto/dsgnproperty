@@ -104,7 +104,7 @@ let cur = null, mode = 'pano', floor = 1, t = T[lang], booted = false;
 /* ---------- moteur : la photo 360° est projetée sur le volume réel des pièces, d'où un vrai déplacement ---------- */
 let GL = null, S, cam, U, need = true, yaw = 0, pit = -.08, vy = 0, vp = 0, zoom = 1, drag = null, move = null;
 const V3 = (a) => new THREE.Vector3(a[0] / 100, (a[2] || 150) / 100, a[1] / 100);
-const cache = {}, DR = new Set(['salon', 'repas', 'chambre1', 'chambre2']), OK = new Set([2, 3, 5]);
+const cache = {}, DR = new Set(['salon', 'repas', 'chambre1', 'chambre2']), OK = new Set([2, 3, 4, 5]);
 function img(src) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
 async function tex(n, hd) {
   const c = cache[n] || (cache[n] = {}); const k = hd ? 'hd' : 'sd'; c.used = performance.now();
