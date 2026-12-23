@@ -104,7 +104,7 @@ let cur = null, mode = 'pano', floor = 1, t = T[lang], booted = false;
 /* ---------- moteur : la photo 360° est projetée sur le volume réel des pièces, d'où un vrai déplacement ---------- */
 let GL = null, S, cam, U, need = true, yaw = 0, pit = -.08, vy = 0, vp = 0, zoom = 1, drag = null, move = null;
 const V3 = (a) => new THREE.Vector3(a[0] / 100, (a[2] || 150) / 100, a[1] / 100);
-const cache = {}, DR = new Set(['salon', 'repas', 'chambre1', 'chambre2']), OK = new Set([]);
+const cache = {}, DR = new Set(['salon', 'repas', 'chambre1', 'chambre2']), OK = new Set([2, 3]);
 function img(src) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
 async function tex(n, hd) {
   const c = cache[n] || (cache[n] = {}); const k = hd ? 'hd' : 'sd'; c.used = performance.now();
@@ -220,10 +220,10 @@ const DL = {salon: [215, 350], repas: [195, 740], cuisine: [226, 1111], chambre1
 function setMode(m) { mode = m; document.querySelectorAll('#md button').forEach(b => { b.classList.toggle('on', b.dataset.m === m); b.setAttribute('aria-pressed', b.dataset.m === m); });
   $('v').hidden = $('hs').hidden = m !== 'pano'; $('dv').hidden = $('dl').hidden = m === 'pano'; document.querySelectorAll('.shade').forEach(s => s.hidden = m !== 'pano'); $('pl').hidden = m !== 'pano';
   if (m !== 'pano') { const Q = SETS[m]; fr = Q.fr; da = RM ? Q.a : Q.a - 7; dvx = 0; dauto = !RM; loadDoll(Q); hideHint(); dneed = true; done(); } if (m === 'pano') { need = true; if (!cur && booted) go('salon'); } label(); }
-$('fs').innerHTML = [1, 2, 3, 4, 5].map(i => `<button data-f="${i}">A${i}</button>`).join(''); $('fs').onclick = e => { const i = +e.target.dataset.f; if (i) { hideHint(); setFloor(i); } };
+$('fs').innerHTML = [1, 2, 3, 4, 5].filter(i => i === 1 || OK.has(i)).map(i => `<button data-f="${i}">A${i}</button>`).join(''); $('fs').onclick = e => { const i = +e.target.dataset.f; if (i) { hideHint(); setFloor(i); } };
 $('md').onclick = e => { const m = e.target.dataset.m; if (m) setMode(m); };
 function label() { $('rm').textContent = mode === 'doll' ? t.dollT : mode === 'im' ? t.imT : cur ? t.R[cur] : ''; $('sb').textContent = mode === 'doll' ? t.dollS : mode === 'im' ? t.imS : cur === 'toit' ? t.roof : cur && P[cur].out ? t.dom : `A${floor} · ${floor === 1 || OK.has(floor) ? t.am[floor - 1] : t.type}`;
-  $('fs').hidden = !OK.size || mode !== 'pano' || !cur || !!P[cur].out; document.querySelectorAll('#fs button').forEach((b, i) => { b.classList.toggle('on', i + 1 === floor); b.setAttribute('aria-pressed', i + 1 === floor); });
+  $('fs').hidden = !OK.size || mode !== 'pano' || !cur || !!P[cur].out; document.querySelectorAll('#fs button').forEach(b => { const on = +b.dataset.f === floor; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   document.querySelectorAll('#ch button').forEach(b => { const on = mode === 'pano' && b.dataset.r === cur; b.classList.toggle('on', on); if (on) $('ch').scrollTo({left: b.offsetLeft - innerWidth / 2 + b.offsetWidth / 2, behavior: RM ? 'auto' : 'smooth'}); });
   document.querySelectorAll('#pl [data-r]').forEach(c => c.setAttribute('fill', c.dataset.r === cur ? '#F0F0EE' : '#8d8d8b')); const o = cur && P[cur].out; const s = $('pl').firstChild; if (s) s.style.opacity = o ? .35 : 1; }
 function ui() {
