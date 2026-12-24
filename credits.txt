@@ -2,3 +2,9 @@ DSGN Property : crédits des modèles 3D utilisés dans les images
 
 Voiture : "Car Concept", Khronos Group, licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), logos retirés, couleur modifiée.
 Personnages : Microsoft Rocketbox Avatar Library, Microsoft, licence MIT.
+Canapé : "GlamVelvetSofa", Khronos Group, licence CC BY 4.0, couleurs modifiées.
+Fauteuil : "Sheen Chair", Khronos Group, licences CC0 et CC BY 4.0, couleurs modifiées.
+Plante : "Diffuse Transmission Plant", Khronos Group, licences CC BY 4.0 et CC0.
+Tasse : "Diffuse Transmission Teacup", Khronos Group, licences CC0 et CC BY 4.0.
+Coupelle : "Iridescent Dish with Olives", Khronos Group, licence CC BY 4.0.
+Source : https://github.com/KhronosGroup/glTF-Sample-Assets
