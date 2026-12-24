@@ -558,7 +558,7 @@ $('avn').addEventListener('click', e => { const b = e.target.closest('button'); 
   const s = b.dataset.d; if (AV.a && !AV.b && s > AV.a && freeR(AV.n, AV.a, s)) AV.b = s; else if (!busyN(AV.n, s)) { AV.a = s; AV.b = ''; } avail(); const c = $('avn').querySelector(`[data-d="${s}"]`); if (c) c.focus({preventScroll: true}); });
 $('ava').addEventListener('click', e => { if (e.target.closest('[data-clr]')) { AV.a = AV.b = ''; avail(); } else if (e.target.closest('[data-go]')) { $('d1').value = AV.a; $('d2').value = AV.b; $('d2').min = avAdd(AV.a, 1); $('fl').value = AV.n; $('err').textContent = ''; avTo('reserver'); } });
 const avGet = u => fetch(u + '?' + Math.floor(Date.now() / 6e4), {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); });
-avGet('https://raw.githubusercontent.com/mamsaid91-crypto/dsgn-dispos/main/dispos.json').catch(() => avGet('dispos.json')).then(d => { AV.d = d; if (AV.a && busyN(AV.n, AV.a) && !AV.b) AV.a = ''; avail(); }).catch(() => { AV.err = true; avail(); });
+avGet('https://script.google.com/macros/s/AKfycbxwXHbn69f_2_DHpfFaGnIlrW_88ZolX9mFQJ5-alv8z6l1RaJVRzhdoVIRouYRu6id/exec').catch(() => avGet('dispos.json')).then(d => { AV.d = d; if (AV.a && busyN(AV.n, AV.a) && !AV.b) AV.a = ''; avail(); }).catch(() => { AV.err = true; avail(); });
 
 render(true); setTimeout(() => slide(0), RM ? 0 : 1200);
 $('yr').textContent = new Date().getFullYear();
