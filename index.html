@@ -584,7 +584,7 @@ addEventListener('scroll', mb, {passive: true}); mb();
 /* maquette : un tour complet à l’arrivée, puis au doigt */
 (() => { const N = 36, box = $('spin'), cv = $('sc3'), g = cv.getContext('2d'), fr = []; let a = 5, v = 0, turn = RM ? 0 : N, dn = null, on = false, vis = false, last = -1, run = false;
   const load = () => { if (on) return; on = true; const o = [...Array(N).keys()].sort((x, y) => (x === 5 ? -1 : x % 3) - (y === 5 ? -1 : y % 3)); let i = 0;
-    const nx = () => { if (i >= N) return; const k = o[i++], im = new Image(); im.onload = () => { fr[k] = im; last = -1; go(); nx(); }; im.onerror = nx; im.src = `maquette/${String(k).padStart(2, '0')}.jpg`; }; for (let q = 0; q < 5; q++) nx(); };
+    const nx = () => { if (i >= N) return; const k = o[i++], im = new Image(); im.onload = () => { fr[k] = im; last = -1; go(); nx(); }; im.onerror = nx; im.src = `maquette/${String(k).padStart(2, '0')}.jpg?v=2`; }; for (let q = 0; q < 5; q++) nx(); };
   const near = k => { for (let d = 0; d < N; d++) for (const s of [1, -1]) { const j = (k + d * s + N * 2) % N; if (fr[j]) return j; } return -1; };
   function tick() { if (dn == null) { if (turn > 0 && vis && fr.filter(Boolean).length > 11) { a += .07; turn -= .07; } else if (Math.abs(v) > .01) { a += v; v *= .94; } }
     const j = near(((Math.round(a) % N) + N) % N), w = Math.round(cv.clientWidth * Math.min(devicePixelRatio, 2)); if (cv.width !== w) { cv.width = cv.height = w; last = -1; }
