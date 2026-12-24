@@ -6,4 +6,4 @@ Crédits des modèles 3D : voir `credits.txt`.
 
 ## Disponibilités
 
-Les nuits réservées sont dans `dispos.json`, une liste par appartement : `["arrivée", "départ"]`, au format `AAAA-MM-JJ`. Le jour du départ reste libre pour une nouvelle arrivée. Exemple : `"A2": [["2027-01-03", "2027-01-10"]]`.
+Elles se gèrent sur la page `/moi`, avec le mot de passe du propriétaire. Les dates sont enregistrées dans le dépôt `dsgn-dispos`, que le site lit. `dispos.json` sert seulement de secours.
