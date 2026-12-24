@@ -172,29 +172,20 @@ h2 .ln{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom
   <div class="apt"><div class="rds" id="acl" role="group" data-alt="flTitle"></div><div class="apx"><p data-i="apT"></p><ul id="apl"></ul></div><div class="rin" id="rin"><div><div class="rp" id="rp"></div></div></div></div></div></section>
 
 <style>
-.trip{position:relative;height:430vh;background:#000;color:#fff}
-.trip .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
-.trip h2{position:absolute;z-index:3;left:0;right:0;top:clamp(84px,12vh,120px);text-align:center;padding:0 18px;transition:opacity .4s}
-.trip h2{font-size:clamp(34px,4.200vw,64px)}
-.trip .win{position:absolute;left:50%;top:var(--cy,50%);overflow:hidden;background:#0a0a0b;transform:translate(-50%,-50%);will-change:width,height}
-.trip .win canvas,.trip .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.trip .win .home{opacity:0}
-.trip .rim{position:absolute;left:50%;top:var(--cy,50%);transform:translate(-50%,-50%);background:linear-gradient(155deg,#f4f4f2,#9c9ca0 38%,#dcdcda 62%,#77777c);box-shadow:0 30px 90px rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.5)}
-.trip .rim::after{content:"";position:absolute;inset:clamp(9px,1.300vh,14px);border-radius:inherit;background:#1b1b1e;box-shadow:inset 0 3px 14px #000}
-.trip .leaf{position:absolute;z-index:2;top:0;bottom:0;width:50.300%;background:repeating-linear-gradient(90deg,#3b2114 0 9px,#54301d 9px 10px,#472818 10px 19px);opacity:0;visibility:hidden}.trip .leaf.l{left:0}.trip .leaf.r{right:0}
-.trip .leaf::after{content:"";position:absolute;top:50%;width:5px;height:19%;border-radius:5px;background:#d9d5cc;transform:translateY(-50%)}.trip .leaf.l::after{right:16px}.trip .leaf.r::after{left:16px}
-.trip .shade2{position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.82),transparent 50%),linear-gradient(180deg,rgba(0,0,0,.55),transparent 22%);opacity:0}
-.trip .cap{position:absolute;z-index:3;left:18px;right:18px;bottom:clamp(40px,7vh,72px);display:grid;text-align:center}
-.trip .cap>div{grid-area:1/1;align-self:end;opacity:0;transform:translateY(20px);visibility:hidden;transition:opacity .4s,transform .6s var(--e),visibility .4s}.trip .cap>.on{opacity:1;transform:none;visibility:visible}
-.trip .cap b{display:block;font-weight:600;font-size:clamp(28px,3.600vw,54px);letter-spacing:-.04em;line-height:1.05}.trip .cap .last b{font-size:clamp(52px,8.500vw,136px);letter-spacing:-.06em}.trip .cap .pill{margin-top:22px}
-@media(max-width:940px){.trip .cap{bottom:112px}}@media(max-width:760px){.trip{height:380vh}.trip h2{font-size:34px}}
-@media (prefers-reduced-motion:reduce){.trip{height:auto}.trip .st{height:auto;padding:110px 18px 40px}.trip h2,.trip .cap{position:static}.trip .cap{display:block}.trip .cap>div{opacity:1;visibility:visible;transform:none;padding:6px 0}.trip .rim,.trip .leaf,.trip .shade2{display:none}.trip .win{position:relative;left:0;top:0;transform:none;width:100%;height:60vh;border-radius:22px;margin:24px 0}.trip .win .home{opacity:1}}
+.trip{position:relative;background:#000;color:#fff}.trip .st{position:relative;height:100svh;min-height:600px;max-height:1000px;overflow:hidden;isolation:isolate;cursor:pointer}
+.trip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.trip .vo{position:absolute;inset:0;z-index:-1;background:linear-gradient(#000 0,rgba(0,0,0,.5) 14%,transparent 34%),linear-gradient(0deg,#000 2%,rgba(0,0,0,.62) 24%,transparent 56%)}
+.trip h2{position:absolute!important;left:max(3.4vw,18px);right:max(3.4vw,18px);top:clamp(84px,12vh,120px);text-align:left!important;padding:0!important}
+.trip .cap{position:absolute;left:max(3.4vw,18px);right:max(3.4vw,18px);bottom:132px}.trip .cap b{display:block;font-weight:600;font-size:clamp(46px,9.5vw,136px);letter-spacing:-.055em;line-height:.94;text-wrap:balance}.trip .cap b span{display:inline-block;animation:kin .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*60ms)}@keyframes kin{from{opacity:0;transform:translateY(.55em) rotate(4deg)}}
+.trip .cap p{margin-top:12px;font-size:clamp(17px,1.5vw,22px);color:#deded9;animation:kin .6s .22s both}
+.seg2{position:absolute;left:max(3.4vw,18px);right:max(3.4vw,18px);bottom:84px;display:flex;gap:6px}.seg2 button{flex:1;height:34px;padding:0;border:0;background:none}.seg2 i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}.seg2 i::after{content:"";display:block;height:100%;width:100%;background:#fff;transform:scaleX(var(--p,0));transform-origin:0 50%}
+.trip a.go{position:absolute;left:max(3.4vw,18px);bottom:26px}@media(max-width:940px){.trip a.go{display:none}.seg2{bottom:112px}.trip .cap{bottom:156px}}
 </style>
 <section class="trip" id="transport"><div class="st" id="ts">
-  <h2 data-i="svTitle"></h2>
-  <div class="rim" id="tr"></div>
-  <div class="win" id="tw3"><img src="trajet/debut.jpg" alt=""><canvas id="tc" width="1120" height="840" aria-hidden="true"></canvas><img class="home" id="th" src="img/salon.jpg" alt="" loading="lazy"><i class="shade2" id="tsh"></i><i class="leaf l"></i><i class="leaf r"></i></div>
-  <div class="cap" id="tcap"><div class="on"><b data-i="tr1"></b></div><div><b data-i="tr2"></b></div><div><b data-i="tr3"></b></div><div class="last"><b data-i="trEnd"></b><a class="pill f" href="#dispo" data-i="n5" style="background:#F0F0EE;color:#000;border-color:#F0F0EE"></a></div></div>
+  <video id="tv" muted playsinline preload="none" poster="trajet/film.jpg" aria-hidden="true"></video><i class="vo"></i>
+  <h2 data-i="n2t"></h2>
+  <div class="cap" id="tcap" aria-live="off"></div>
+  <div class="seg2" id="tseg"></div>
+  <a class="pill f go" id="tgo" href="#dispo" data-i="n5"></a>
 </div></section>
 
 <style>
@@ -485,7 +476,7 @@ function render(first) {
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
   $('who').innerHTML = [[t.w1t, t.w1p], [t.w2t, t.w2p], [t.w3t, t.w3p]].map(([h, p], i) => `<div class="rv${first ? '' : ' in'}"><img src="img/${WHO_IMG[i]}.jpg" alt="${esc(h)}" loading="lazy"></div>`).join('');
   $('strip').innerHTML = d.PN.map(([f, ti, p]) => `<figure class="sh${first ? '' : ' in'}"><div class="im"><img src="img/${f}.jpg" alt="" loading="lazy"><span class="c"><b>${esc(ti)}</b></span></div></figure>`).join('');
-  apts(); avail();
+  apts(); avail(); if (window.__trip) window.__trip();
   $('fl').innerHTML = t.floors.map((x, i) => `<option value="${i}">${esc(x)}</option>`).join('');
   $('tour').title = t.tourT; $('dlg').setAttribute('aria-label', t.tourT); $('xd').setAttribute('aria-label', t.close);
   $('pur').innerHTML = t.purposes.map((x, i) => `<label><input type="radio" name="pur" value="${i}"${i === purI ? ' checked' : ''}><span>${esc(x)}</span></label>`).join('');
@@ -534,6 +525,8 @@ function dots() { const t = T[lang], d = $('dots'); d.classList.toggle('stop', s
 $('dots').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('pz')) { slP = !slP; slide(sl); } else slide(+b.dataset.s); };
 
 /* disponibilités : les nuits prises viennent de dispos.json, [arrivée, départ], le jour du départ est libre */
+Object.assign(T.fr, {n2t: "De l’avion à ta porte.", trip: [["Tu atterris.", "Envoie-nous ton numéro de vol."], ["On t’emmène.", "Ton chauffeur t’attend à la sortie."], ["Tu es arrivé.", "Direct dans la cour, bagages compris."], ["Tu respires.", "La piscine est à deux pas."], ["Bienvenue chez toi.", "Tout est prêt, tu poses ta valise."]]});
+Object.assign(T.en, {n2t: "From plane to door.", trip: [["You land.", "Just send us your flight number."], ["We drive you.", "Your driver is waiting at the exit."], ["You’ve arrived.", "Straight into the courtyard, bags included."], ["You breathe.", "The pool is steps away."], ["Welcome home.", "Everything’s ready, just drop your bags."]]});
 Object.assign(T.fr, {nC: "Disponibilités", avT: "Disponibilités.", avS: "Choisis un appartement, puis tes dates.", avFree: "Libre", avBusy: "Réservé", avSel: "Tes dates", avA: "Touche ton jour d’arrivée", avB: "Touche ton jour de départ", avOk: "On te confirme sur WhatsApp.", avNo: "Déjà réservé à ces dates.", avAlt: "Libres à ces dates : ", avNone: "Aucun autre appartement libre à ces dates.", avGo: "Continuer", avClr: "Effacer", avErr: "Le calendrier ne s’affiche pas pour le moment. Demande-nous les dates libres sur WhatsApp.", avPrev: "Mois précédent", avNext: "Mois suivant", avN: n => `${n} nuit${n > 1 ? 's' : ''}`, errBusy: "Cet appartement est déjà réservé à ces dates. Regarde le calendrier.", errFull: "Tous les appartements sont réservés à ces dates. Regarde le calendrier."});
 Object.assign(T.en, {nC: "Availability", avT: "Availability.", avS: "Pick an apartment, then your dates.", avFree: "Available", avBusy: "Booked", avSel: "Your dates", avA: "Tap your check-in day", avB: "Tap your check-out day", avOk: "We confirm on WhatsApp.", avNo: "Already booked on these dates.", avAlt: "Available on these dates: ", avNone: "No other apartment is available on these dates.", avGo: "Continue", avClr: "Clear", avErr: "The calendar can’t be shown right now. Ask us for available dates on WhatsApp.", avPrev: "Previous month", avNext: "Next month", avN: n => `${n} night${n > 1 ? 's' : ''}`, errBusy: "This apartment is already booked on these dates. Check the calendar.", errFull: "Every apartment is booked on these dates. Check the calendar."});
 const AV = {d: null, err: false, n: 1, m: 0, a: '', b: ''}, avD = s => new Date(s + 'T12:00Z'), avI = d => d.toISOString().slice(0, 10), avAdd = (s, k) => { const d = avD(s); d.setUTCDate(d.getUTCDate() + k); return avI(d); };
@@ -577,27 +570,16 @@ $('qk').addEventListener('submit', e => { e.preventDefault(); const a = $('q1').
 const mb = () => { const tr = $('transport').getBoundingClientRect(); const r = $('dispo').getBoundingClientRect(), r2 = $('reserver').getBoundingClientRect(); $('mb').classList.toggle('no', scrollY < innerHeight * .8 || (r.top < innerHeight * .8 && r2.bottom > 80)); hd.classList.toggle('dk', tr.top < 60 && tr.bottom > 60); };
 addEventListener('scroll', mb, {passive: true}); mb();
 
-/* trajet : hublot, vitre de voiture, porte de la maison */
-(() => { const NF = 80, box = $('transport'), st = $('ts'), win = $('tw3'), rim = $('tr'), cv = $('tc'), home = $('th'), sh = $('tsh'), [L, R] = win.querySelectorAll('.leaf'), ttl = st.querySelector('h2'), caps = [...$('tcap').children]; if (RM) { cv.remove(); return; }
-  const g = cv.getContext('2d'), fr = []; let on = false, pos = -1, last = -1, cap = -1, run = false;
-  const load = async () => { if (on) return; on = true; for (const k of [0, 2, 4, 1, 3]) try { const l = await (await fetch(`trajet/${k}.json`)).json();
-    await Promise.all(l.map(([i, b]) => new Promise(ok => { const im = new Image(); im.onload = () => { fr[i] = im; last = -1; go(); ok(); }; im.onerror = ok; im.src = 'data:image/jpeg;base64,' + b; }))); } catch (e) {} };
-  const near = i => { for (let d = 0; d < NF; d++) { if (fr[i - d]) return i - d; if (fr[i + d]) return i + d; } return -1; };
-  const cl = x => Math.min(1, Math.max(0, x)), sm = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
-  /* largeur, hauteur, 4 rayons */
-  const shapes = (W, H) => { const m = W < 760, hh = m ? Math.min(H * .47, W * .98) : H * .54, hw = hh / 1.4, cw = m ? W - 62 : Math.min(W * .74, H * 1.25), ch = m ? Math.min(cw * .78, H * .44) : H * .5, dh = m ? H * .5 : H * .56, dw = dh * .58;
-    return [[hw, hh, hw * .47, hw * .47, hw * .47, hw * .47], [cw, ch, ch * .44, ch * .16, ch * .09, ch * .09], [dw, dh, dw * .5, dw * .5, 6, 6], [W, H, 0, 0, 0, 0]]; };
-  function draw(p) { const W = st.clientWidth, H = st.clientHeight, S = shapes(W, H), k1 = sm(.2, .31, p), k2 = sm(.6, .7, p), op = sm(.71, .82, p), k3 = sm(.79, .93, p);
-    const q = mix(mix(mix(S[0], S[1], k1), S[2], k2), S[3], k3), rad = q.slice(2).map(v => v.toFixed(1) + 'px').join(' '); win.style.width = q[0].toFixed(1) + 'px'; win.style.height = q[1].toFixed(1) + 'px'; win.style.borderRadius = rad;
-    st.style.setProperty('--cy', (W < 760 ? 50 : 53 - 3 * k3) + '%'); const t = (W < 760 ? 20 : 30) * (1 - k3), rr = q.slice(2).map(v => (v + t).toFixed(1) + 'px').join(' '); rim.style.width = q[0] + 2 * t + 'px'; rim.style.height = q[1] + 2 * t + 'px'; rim.style.borderRadius = rr; rim.style.opacity = 1 - sm(.79, .85, p);
-    const f = Math.round(p < .22 ? p / .22 * 13 : p < .3 ? 13 + (p - .22) / .08 * 15 : 28 + cl((p - .3) / .27) * (NF - 29)), a = near(f); if (a >= 0 && a !== last) { last = a; g.drawImage(fr[a], 0, 0, cv.width, cv.height); }
-    const dv = sm(.61, .67, p); L.style.visibility = R.style.visibility = dv > 0 && op < 1 ? 'visible' : 'hidden'; L.style.opacity = R.style.opacity = dv; L.style.transform = `translateX(${-op * 101}%)`; R.style.transform = `translateX(${op * 101}%)`;
-    home.style.opacity = p > .69 ? 1 : 0; home.style.transform = `scale(${1.25 - .25 * sm(.7, 1, p)})`; sh.style.opacity = k3; ttl.style.opacity = 1 - sm(.76, .82, p); caps[2].style.opacity = p > .79 ? 0 : '';
-    const c = p < .24 ? 0 : p < .42 ? 1 : p < .9 ? 2 : 3; if (c !== cap) { cap = c; caps.forEach((x, i) => x.classList.toggle('on', i === c)); } }
-  function tick() { const r = box.getBoundingClientRect(), p = cl(-r.top / (r.height - innerHeight)); if (pos < 0) pos = p; pos += (p - pos) * .16; if (Math.abs(p - pos) < .0004) pos = p; draw(pos); if (pos !== p) requestAnimationFrame(tick); else run = false; }
-  const go = () => { if (!run) { run = true; requestAnimationFrame(tick); } };
-  addEventListener('scroll', go, {passive: true}); addEventListener('resize', go);
-  try { new IntersectionObserver((x, o) => { if (x.some(y => y.isIntersecting)) { load(); o.disconnect(); } }, {rootMargin: '150% 0px'}).observe(box); } catch (e) { load(); } go(); })();
+/* trajet : un film court, cinq plans, une phrase par plan */
+(() => { const v = $('tv'), cap = $('tcap'), sg = $('tseg'), CUT = [0, 2.4, 4.8, 7.2, 9.6, 12]; let cur = -1, on = false, paused = false;
+  sg.innerHTML = CUT.slice(0, -1).map((_, i) => `<button data-k="${i}"><i></i></button>`).join(''); const bars = [...sg.querySelectorAll('i')];
+  const say = k => { cur = k; const [h, p] = T[lang].trip[k]; cap.innerHTML = `<b>${h.split(' ').map((w, i) => `<span style="--i:${i}">${esc(w)}</span>`).join(' ')}</b><p>${esc(p)}</p>`; sg.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-label', T[lang].trip[i][0])); };
+  const at = t => { let k = 0; while (k < CUT.length - 2 && t >= CUT[k + 1]) k++; if (k !== cur) say(k); bars.forEach((b, i) => b.style.setProperty('--p', i < k ? 1 : i > k ? 0 : Math.min(1, (t - CUT[k]) / (CUT[k + 1] - CUT[k])))); };
+  const tick = () => { if (!on) return; at(v.currentTime); requestAnimationFrame(tick); }; window.__trip = () => say(Math.max(0, cur)); say(0);
+  const load = () => { if (!v.src) v.src = 'trajet/film.mp4'; }; v.loop = true;
+  sg.onclick = e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); load(); v.currentTime = CUT[+b.dataset.k] + .02; at(v.currentTime); if (!RM) v.play().catch(() => {}); };
+  $('ts').onclick = e => { if (e.target.closest('a')) return; load(); paused = !v.paused; paused ? v.pause() : v.play().catch(() => {}); };
+  try { new IntersectionObserver(x => { if (x.some(y => y.isIntersecting)) load(); }, {rootMargin: '80% 0px'}).observe(v); new IntersectionObserver(x => { on = x[x.length - 1].isIntersecting; if (on) { if (!RM && !paused) v.play().catch(() => {}); tick(); } else v.pause(); }, {threshold: .35}).observe(v); } catch (e) { load(); } })();
 
 /* maquette : un tour complet à l’arrivée, puis au doigt */
 (() => { const N = 36, box = $('spin'), cv = $('sc3'), g = cv.getContext('2d'), fr = []; let a = 5, v = 0, turn = RM ? 0 : N, dn = null, on = false, vis = false, last = -1, run = false;
