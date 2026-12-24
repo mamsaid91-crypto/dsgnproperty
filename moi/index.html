@@ -30,7 +30,7 @@ ol{padding-left:22px;margin:0 0 18px;color:var(--g)}ol li{margin-bottom:8px}ol b
 <main>
 <section id="load"><h1>Mes disponibilités</h1><p id="lt">Ouverture…</p></section>
 
-<section id="inst" hidden><h1>Choisis ton mot de passe</h1><p>À faire une seule fois. Au moins 12 caractères : une petite phrase est parfaite. Enregistre-le dans ton téléphone.</p>
+<section id="inst" hidden><h1>Choisis ton mot de passe</h1><p>À faire une seule fois. Au moins 9 caractères : une petite phrase est parfaite. Enregistre-le dans ton téléphone.</p>
   <form id="fi"><input type="text" name="username" value="dsgn-moi" autocomplete="username" hidden><input id="n1" type="password" autocomplete="new-password" placeholder="Mot de passe" aria-label="Mot de passe"><input id="n2" type="password" autocomplete="new-password" placeholder="Encore une fois" aria-label="Confirmer le mot de passe"><button class="b f">Activer</button></form></section>
 
 <section id="non" hidden><h1>Pas encore activé</h1><p>Ouvre cette page avec ton lien d’activation.</p></section>
@@ -56,7 +56,7 @@ const proof = async p => hx(await crypto.subtle.deriveBits({name: 'PBKDF2', hash
 const get = async () => { const r = await fetch(API + '?t=' + Date.now(), {cache: 'no-store', credentials: 'omit'}); if (!r.ok) throw 0; return r.json(); };
 const post = async o => { const r = await fetch(API, {method: 'POST', credentials: 'omit', body: JSON.stringify(o)}); if (!r.ok) throw 0; return r.json(); };
 const why = e => ({refus: 'Mot de passe incorrect.', attente: 'Trop d’essais. Attends 10 minutes.', pris: 'Ces dates sont déjà prises.', lien: 'Ce lien d’activation n’est pas le bon.', deja: 'Déjà activé. Entre ton mot de passe.', date: 'Ces dates ne vont pas.'})[e] || 'Pas de réponse. Vérifie ta connexion et réessaie.';
-const good = (x, y) => x.length < 12 ? 'Il faut au moins 12 caractères.' : x !== y ? 'Les deux mots de passe sont différents.' : '';
+const good = (x, y) => x.length < 9 ? 'Il faut au moins 9 caractères.' : x !== y ? 'Les deux mots de passe sont différents.' : '';
 /* dates */
 const P = n => String(n).padStart(2, '0'), now = new Date(), T0 = `${now.getFullYear()}-${P(now.getMonth() + 1)}-${P(now.getDate())}`, dt = s => new Date(s + 'T12:00Z'), F = (s, o) => dt(s).toLocaleDateString('fr-FR', {timeZone: 'UTC', ...o}), sh = s => F(s, {day: 'numeric', month: 'short', year: 'numeric'}), N = (x, y) => Math.round((dt(y) - dt(x)) / 864e5);
 const L = n => D['A' + n] || (D['A' + n] = []), at = s => L(ap).find(([x, y]) => s >= x && s < y), free = (x, y) => !L(ap).some(([p, q]) => p < y && x < q);
