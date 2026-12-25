@@ -108,7 +108,7 @@ const cache = {}, DR = new Set(['salon', 'repas', 'chambre1', 'chambre2']), OK =
 function img(src) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
 async function tex(n, hd) {
   const c = cache[n] || (cache[n] = {}); const k = hd ? 'hd' : 'sd'; c.used = performance.now();
-  if (!c[k]) c[k] = img(`360/${OK.has(floor) && DR.has(n) ? `a${floor}-` : ''}${n}${hd ? '' : '-s'}.jpg?v=2`).then(async i => { try { await i.decode(); } catch (e) {} const x = new THREE.Texture(i); x.minFilter = x.magFilter = THREE.LinearFilter; x.generateMipmaps = false; x.wrapS = THREE.RepeatWrapping; x.needsUpdate = true; if (GL.initTexture) GL.initTexture(x); return x; }).catch(e => { delete c[k]; throw e; });
+  if (!c[k]) c[k] = img(`360/${OK.has(floor) && DR.has(n) ? `a${floor}-` : ''}${n}${hd ? '' : '-s'}.jpg?v=3`).then(async i => { try { await i.decode(); } catch (e) {} const x = new THREE.Texture(i); x.minFilter = x.magFilter = THREE.LinearFilter; x.generateMipmaps = false; x.wrapS = THREE.RepeatWrapping; x.needsUpdate = true; if (GL.initTexture) GL.initTexture(x); return x; }).catch(e => { delete c[k]; throw e; });
   return c[k];
 }
 function trim(keep) { const l = Object.keys(cache).filter(n => cache[n].hd && !keep.includes(n)).sort((a, b) => cache[a].used - cache[b].used);
