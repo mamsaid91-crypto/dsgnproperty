@@ -704,6 +704,12 @@ footer .legal{margin-top:34px}
 /* tablette */
 @media(min-width:761px) and (max-width:940px){.wrap{padding-inline:32px}.quick{grid-template-columns:1fr 1fr .8fr auto}}
 </style>
+<style id="or">
+/* logo : « Property » en or dégradé */
+#hd .sig span{font-weight:600;display:inline-block;line-height:1.25;padding:0 .06em 0 .02em}
+@supports((-webkit-background-clip:text) or (background-clip:text)){#hd .sig span{background:linear-gradient(100deg,#B8862F 0%,#E3BC62 26%,#FFF0BE 50%,#DDB255 74%,#B07C27 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}}
+@media(forced-colors:active){#hd .sig span{-webkit-text-fill-color:currentColor;color:CanvasText;background:none}}
+</style>
 
 <div id="own" role="dialog" aria-modal="true" aria-labelledby="ownT">
   <div class="top"><b>DSGN · <span data-o="area"></span></b><div class="r"><button class="oB sm" id="oLang"></button><button class="oB sm" id="oClose" data-o="back"></button></div></div>
